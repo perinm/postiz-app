@@ -34,9 +34,9 @@ export async function digestEmailWorkflow({
     await condition(() => queue.length > 0);
     await sleep(3600000);
 
-    // Take a snapshot batch and immediately clear queue.
+    // Take a snapshot batch and clear queue.
+    // Note: splice modifies the original array, maintaining the reference for signal handler
     const batch = queue.splice(0, queue.length);
-    queue = [];
 
     const org = await getUserOrgs(organizationId);
 
